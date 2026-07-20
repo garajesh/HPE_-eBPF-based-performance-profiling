@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: swetha-calculator-rs
+  labels:
+    app: calculator
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      project: calculator
+
+  template:
+    metadata:
+      labels:
+        project: calculator
+    spec:
+      containers:
+        - name: swetha-calculator
+          image: swetha17245/calculator-swetha
+          ports:
+            - containerPort: 5000

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: netmon
+  namespace: fintech
+spec:
+  selector:
+    matchLabels:
+      app: netmon
+  template:
+    metadata:
+      labels:
+        app: netmon
+    spec:
+      hostNetwork: true
+      hostPID: true
+      containers:
+      - name: netmon
+        image: nicolaka/netshoot:latest
+        command: ["/bin/sh", "-c", "while true; do ss -tnp | grep -E '500[0-4]'; sleep 5; done"]
+        securityContext:
+          privileged: true

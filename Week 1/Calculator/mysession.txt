@@ -1,0 +1,7 @@
+Script started on 2026-04-10 21:14:38+05:30 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="191" LINES="44"]
+7]2;leap@localhost.localdomain:...Desktop/Calculator]1;localhost.localdomain8leap@localhost:~/Desktop/Calculator> docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+0da98168b436   calc      "docker-entrypoint.s…"   6 minutes ago   Up 6 minutes   0.0.0.0:9001->5000/tcp, [::]:9001->5000/tcp   focused_williamson
+7]2;leap@localhost.localdomain:...Desktop/Calculator]1;localhost.localdomain8leap@localhost:~/Desktop/Calculator> [K7]2;leap@localhost.localdomain:...Desktop/Calculator]1;localhost.localdomain8leap@localhost:~/Desktop/Calculator> exit
+
+Script done on 2026-04-10 21:17:25+05:30 [COMMAND_EXIT_CODE="0"]

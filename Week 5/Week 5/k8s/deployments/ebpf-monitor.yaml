@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ebpf-monitor
+  namespace: fintech
+spec:
+  selector:
+    matchLabels:
+      app: ebpf-monitor
+  template:
+    metadata:
+      labels:
+        app: ebpf-monitor
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9100"
+        prometheus.io/path: "/metrics"
+    spec:
+      hostPID: true
+      containers:
+      - name: ebpf-monitor
+        image: ebpf-monitor:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9100
+        securityContext:
+          privileged: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ebpf-monitor
+  namespace: fintech
+spec:
+  selector:
+    app: ebpf-monitor
+  ports:
+  - port: 9100
+    targetPort: 9100
+    name: http

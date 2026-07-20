@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: tkinter-task-manager
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: tkinter-task-manager
+
+  template:
+    metadata:
+      labels:
+        app: tkinter-task-manager
+
+    spec:
+      containers:
+      - name: tkinter-task-manager
+
+        image: rajeshgar/tkinter-task-manager
+
+        ports:
+        - containerPort: 6080
