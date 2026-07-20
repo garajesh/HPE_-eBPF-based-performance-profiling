@@ -76,75 +76,70 @@ The platform integrates:
 
 ---
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TB
 
 subgraph Users
-A[Client Applications]
+    A[Client Applications]
 end
 
-subgraph Kubernetes Cluster
+subgraph K8S["Kubernetes Cluster"]
 
-subgraph Financial Services
-B[User Service]
-C[Account Service]
-D[Transaction Service]
-E[Payment Gateway]
-F[Fraud Detection]
-G[Notification Service]
-H[Reporting Service]
-end
+    subgraph Services["Financial Services"]
+        B[User Service]
+        C[Account Service]
+        D[Transaction Service]
+        E[Payment Gateway]
+        F[Fraud Detection]
+        G[Notification Service]
+        H[Reporting Service]
+    end
 
-subgraph Observability
-
-I[eBPF Kernel Profiling]
-
-J[OpenTelemetry SDK]
-
-K[OpenTelemetry Collector]
-
-L[Prometheus]
-
-M[Jaeger]
-
-N[Grafana]
-
-end
+    subgraph Obs["Observability"]
+        I[eBPF Kernel Profiling]
+        J[OpenTelemetry SDK]
+        K[OpenTelemetry Collector]
+        L[Prometheus]
+        M[Jaeger]
+        N[Grafana]
+    end
 
 end
 
 A --> B
-
 B --> C
-
 C --> D
-
 D --> E
-
 D --> F
-
 E --> G
-
 F --> G
-
 B --> H
 
-Financial Services --> I
+B --> I
+C --> I
+D --> I
+E --> I
+F --> I
+G --> I
+H --> I
 
-Financial Services --> J
+B --> J
+C --> J
+D --> J
+E --> J
+F --> J
+G --> J
+H --> J
 
 I --> K
-
 J --> K
 
 K --> L
-
 K --> M
 
 L --> N
-
 M --> N
 ```
 
@@ -268,42 +263,24 @@ F --> G
 
 ---
 
-# 📊 OpenTelemetry Pipeline
+## 📡 OpenTelemetry Pipeline
 
 ```mermaid
 flowchart LR
 
-Microservices
+A[Financial Microservices]
+B[OpenTelemetry SDK]
+C[OpenTelemetry Collector]
+D[Prometheus]
+E[Jaeger]
+F[Grafana]
 
--->
-
-OpenTelemetry SDK
-
--->
-
-OTel Collector
-
--->
-
-Prometheus
-
-OTel Collector
-
--->
-
-Jaeger
-
-Prometheus
-
--->
-
-Grafana
-
-Jaeger
-
--->
-
-Grafana
+A --> B
+B --> C
+C --> D
+C --> E
+D --> F
+E --> F
 ```
 
 ---
